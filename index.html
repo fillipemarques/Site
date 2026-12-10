@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Google Fonts (Inter para robustez e modernidade) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=Fraunces:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
     <!-- Configuração da Paleta de Cores no Tailwind -->
     <script>
@@ -122,6 +122,32 @@
             -ms-overflow-style: none;  /* IE and Edge */
             scrollbar-width: none;  /* Firefox */
         }
+
+        /* Cards de antes e depois */
+        .evo-card { width: 86vw; max-width: 420px; display: flex; flex-direction: column; background: #0E0B12; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 14px; transition: border-color .3s, box-shadow .3s; }
+        .evo-card:hover { border-color: rgba(163,91,255,.45); box-shadow: 0 0 34px rgba(107,0,169,.25); }
+        .evo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; animation: evoIn .35s ease; }
+        .evo-pair[hidden] { display: none; }
+        @keyframes evoIn { from { opacity: 0; } to { opacity: 1; } }
+        .evo-ph { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; cursor: zoom-in; background: #1a1622; }
+        .evo-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; }
+        .evo-ph:hover img { transform: scale(1.05); }
+        .evo-ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,11,18,.8), rgba(14,11,18,0) 30%); pointer-events: none; }
+        .evo-tag { position: absolute; left: 12px; bottom: 9px; z-index: 1; font-family: 'Fraunces', serif; font-size: 22px; color: #EEEAF2; }
+        .evo-tag-d { color: #A35BFF; }
+        .evo-switch { display: flex; gap: 6px; margin-top: 12px; }
+        .evo-switch button { flex: 1; padding: 7px 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #A39CB0; border: 1px solid #2A2333; border-radius: 999px; transition: all .25s; }
+        .evo-switch button:hover { color: #EEEAF2; border-color: #A35BFF; }
+        .evo-switch button[aria-pressed="true"] { background: #6B00A9; border-color: #6B00A9; color: #fff; }
+        .evo-body { flex: 1; padding: 16px 6px 16px; }
+        .evo-rot { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #A35BFF; }
+        .evo-tit { font-family: 'Fraunces', serif; font-size: 26px; line-height: 1.15; color: #EEEAF2; margin-top: 6px; }
+        .evo-cit { font-family: 'Fraunces', serif; font-style: italic; font-size: 15px; line-height: 1.5; color: #D9D3E2; border-left: 2px solid #A35BFF; padding-left: 12px; margin-top: 12px; }
+        .evo-foot { margin: 0 6px; padding-top: 14px; border-top: 1px solid #2A2333; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #A39CB0; }
+        .evo-marca { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .08em; color: #EEEAF2; }
+        .evo-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+        .evo-dots button { width: 7px; height: 7px; border-radius: 999px; background: #3a3344; transition: all .3s; }
+        .evo-dots button.on { width: 22px; background: #A35BFF; }
     </style>
 </head>
 <body class="antialiased">
@@ -383,7 +409,7 @@
             <div class="mb-12 reveal">
                 <div class="text-center mb-8">
                     <p class="text-brand-muted text-sm uppercase tracking-widest font-semibold">Galeria de Resultados</p>
-                    <p class="text-xs text-gray-500 mt-2">Clique na imagem para ampliar</p>
+                    <p class="text-xs text-gray-500 mt-2">Clique na foto para ampliar · troque entre frente e costas</p>
                 </div>
                 
                 <div class="relative w-full max-w-6xl mx-auto group">
@@ -393,55 +419,208 @@
                     </button>
 
                     <!-- Slider Container -->
-                    <div id="evolution-slider" class="flex overflow-x-auto gap-4 py-4 px-2 snap-x snap-mandatory scroll-smooth no-scrollbar">
-                        <!-- Evolução 1 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/marielle.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Recomposição corporal" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 2 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/leticia.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Definição feminina completa" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 3 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/marcioli.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Hipertrofia e definição" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 4 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/brendon.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Cutting em 4 meses" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 5 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/ganho-de-massa.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Ganho de massa muscular" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 6 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/emagrecimento-hipertrofia.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Emagrecimento + hipertrofia" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 7 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/secar-barriga.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Secar a barriga" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 8 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/emagrecimento-feminino.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Emagrecimento feminino" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 9 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/gluteos-posterior.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Glúteos e posterior" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 10 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/definicao-feminina.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Definição feminina" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 11 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/definicao-palco.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Definição muscular" onclick="openLightbox(this.src)">
-                        </div>
-                        <!-- Evolução 12 -->
-                        <div class="snap-center shrink-0 w-[85vw] md:w-[350px] h-[450px] rounded-sm overflow-hidden border border-white/10 relative group/item cursor-pointer bg-[#0e0c12]">
-                            <img src="img/evolucao/fillipe.webp" loading="lazy" class="w-full h-full object-contain transition-transform duration-700 group-hover/item:scale-105" alt="Antes e depois: Evolução de Fillipe Marques" onclick="openLightbox(this.src)">
-                        </div>
+                    <div id="evolution-slider" class="relative flex overflow-x-auto gap-4 py-4 px-2 snap-x snap-mandatory scroll-smooth no-scrollbar">
+                        <!-- Mesmo peso, outro corpo -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marielle/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Mesmo peso, outro corpo (frente)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marielle/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Mesmo peso, outro corpo (frente)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                                <div class="evo-pair" data-view="2" hidden>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marielle/2a.webp" loading="lazy" width="720" height="960" alt="Antes: Mesmo peso, outro corpo (costas)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marielle/2d.webp" loading="lazy" width="720" height="960" alt="Depois: Mesmo peso, outro corpo (costas)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-switch">
+                                <button type="button" data-go="1" aria-pressed="true">Frente</button>
+                                <button type="button" data-go="2" aria-pressed="false">Costas</button>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Recomposição corporal</p>
+                                <h3 class="evo-tit">Mesmo peso, outro corpo</h3>
+                                <blockquote class="evo-cit">“Me sinto uma vencedora, por ter conseguido superar eu mesma, e a minha mente e as limitações que a mesma colocava pra mim.”</blockquote>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Definição feminina completa -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/leticia/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Definição feminina completa (frente)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/leticia/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Definição feminina completa (frente)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                                <div class="evo-pair" data-view="2" hidden>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/leticia/2a.webp" loading="lazy" width="720" height="960" alt="Antes: Definição feminina completa (costas)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/leticia/2d.webp" loading="lazy" width="720" height="960" alt="Depois: Definição feminina completa (costas)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-switch">
+                                <button type="button" data-go="1" aria-pressed="true">Frente</button>
+                                <button type="button" data-go="2" aria-pressed="false">Costas</button>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Ombro, abdômen, glúteo e perna</p>
+                                <h3 class="evo-tit">Definição feminina completa</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Hipertrofia e definição -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marcioli/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Hipertrofia e definição (frente)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marcioli/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Hipertrofia e definição (frente)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                                <div class="evo-pair" data-view="2" hidden>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marcioli/2a.webp" loading="lazy" width="720" height="960" alt="Antes: Hipertrofia e definição (costas)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/marcioli/2d.webp" loading="lazy" width="720" height="960" alt="Depois: Hipertrofia e definição (costas)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-switch">
+                                <button type="button" data-go="1" aria-pressed="true">Frente</button>
+                                <button type="button" data-go="2" aria-pressed="false">Costas</button>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Cerca de 1 ano de acompanhamento</p>
+                                <h3 class="evo-tit">Hipertrofia e definição</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Cutting -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/brendon/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Cutting"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/brendon/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Cutting"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">4 meses de uma foto para a outra</p>
+                                <h3 class="evo-tit">Cutting</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Ganho de massa muscular -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/ganho-de-massa/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Ganho de massa muscular"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/ganho-de-massa/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Ganho de massa muscular"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Ombro, peito e pernas muito mais cheios</p>
+                                <h3 class="evo-tit">Ganho de massa muscular</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Emagrecimento + hipertrofia -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/emagrecimento-hipertrofia/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Emagrecimento + hipertrofia"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/emagrecimento-hipertrofia/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Emagrecimento + hipertrofia"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Perdeu a barriga e ganhou peito, ombro e braço</p>
+                                <h3 class="evo-tit">Emagrecimento + hipertrofia</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Secar a barriga -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/secar-barriga/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Secar a barriga"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/secar-barriga/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Secar a barriga"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Abdômen aparecendo e cintura mais seca</p>
+                                <h3 class="evo-tit">Secar a barriga</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Emagrecimento feminino -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/emagrecimento-feminino/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Emagrecimento feminino (frente)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/emagrecimento-feminino/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Emagrecimento feminino (frente)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                                <div class="evo-pair" data-view="2" hidden>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/emagrecimento-feminino/2a.webp" loading="lazy" width="720" height="960" alt="Antes: Emagrecimento feminino (costas)"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/emagrecimento-feminino/2d.webp" loading="lazy" width="720" height="960" alt="Depois: Emagrecimento feminino (costas)"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-switch">
+                                <button type="button" data-go="1" aria-pressed="true">Frente</button>
+                                <button type="button" data-go="2" aria-pressed="false">Costas</button>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Cintura menor e glúteo mais firme</p>
+                                <h3 class="evo-tit">Emagrecimento feminino</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Glúteos e posterior -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/gluteos-posterior/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Glúteos e posterior"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/gluteos-posterior/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Glúteos e posterior"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Mais glúteo, posterior e costas desenhadas</p>
+                                <h3 class="evo-tit">Glúteos e posterior</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Definição feminina -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/definicao-feminina/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Definição feminina"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/definicao-feminina/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Definição feminina"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Abdômen e pernas mais definidos</p>
+                                <h3 class="evo-tit">Definição feminina</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- Definição muscular -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/definicao-palco/1a.webp" loading="lazy" width="720" height="960" alt="Antes: Definição muscular"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/definicao-palco/1d.webp" loading="lazy" width="720" height="960" alt="Depois: Definição muscular"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Menos gordura, mais detalhe em cada músculo</p>
+                                <h3 class="evo-tit">Definição muscular</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
+                        <!-- A minha própria evolução -->
+                        <article class="evo-card snap-center shrink-0">
+                            <div class="evo-views">
+                                <div class="evo-pair" data-view="1">
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/fillipe/1a.webp" loading="lazy" width="720" height="960" alt="Antes: A minha própria evolução"><span class="evo-tag">Antes</span></button>
+                                    <button type="button" class="evo-ph" onclick="openLightbox(this.querySelector('img').src)"><img src="img/evolucao/fillipe/1d.webp" loading="lazy" width="720" height="960" alt="Depois: A minha própria evolução"><span class="evo-tag evo-tag-d">Depois</span></button>
+                                </div>
+                            </div>
+                            <div class="evo-body">
+                                <p class="evo-rot">Fillipe Marques · antes e depois</p>
+                                <h3 class="evo-tit">A minha própria evolução</h3>
+                            </div>
+                            <footer class="evo-foot"><span class="evo-marca"><img src="img/logo-ico.png" alt="" width="22" height="22">FILLIPE MARQUES</span><span>@marquesfillipe</span></footer>
+                        </article>
                     </div>
 
                     <!-- Botão Direita -->
@@ -449,6 +628,9 @@
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
                     
+                    <!-- Pontos de navegação -->
+                    <div id="evo-dots" class="evo-dots" aria-label="Navegação do carrossel"></div>
+
                     <!-- Indicador mobile -->
                     <div class="text-center md:hidden mt-2 text-xs text-gray-500 animate-pulse">
                         <i class="fa-solid fa-arrows-left-right mr-1"></i> Deslize para ver mais
@@ -629,9 +811,46 @@
         // Lógica do Carrossel
         function scrollSlider(direction) {
             const slider = document.getElementById('evolution-slider');
-            const cardWidth = slider.querySelector('div').offsetWidth + 16; // width + gap
+            const cardWidth = slider.querySelector('.evo-card').offsetWidth + 16; // width + gap
             slider.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
         }
+
+        // Cards de antes e depois: troca frente/costas e pontos de navegação
+        (function () {
+            const slider = document.getElementById('evolution-slider');
+            const dots = document.getElementById('evo-dots');
+            if (!slider || !dots) return;
+            const cards = [...slider.querySelectorAll('.evo-card')];
+
+            slider.querySelectorAll('.evo-switch button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.evo-card');
+                    card.querySelectorAll('.evo-pair').forEach(p => { p.hidden = p.dataset.view !== btn.dataset.go; });
+                    card.querySelectorAll('.evo-switch button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+                });
+            });
+
+            cards.forEach((card, i) => {
+                const d = document.createElement('button');
+                d.type = 'button';
+                d.setAttribute('aria-label', 'Ir para o resultado ' + (i + 1));
+                d.addEventListener('click', () => slider.scrollTo({ left: card.offsetLeft - (slider.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' }));
+                dots.appendChild(d);
+            });
+
+            function marcar() {
+                const centro = slider.scrollLeft + slider.clientWidth / 2;
+                let melhor = 0, dist = Infinity;
+                cards.forEach((c, i) => {
+                    const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - centro);
+                    if (d < dist) { dist = d; melhor = i; }
+                });
+                [...dots.children].forEach((d, i) => d.classList.toggle('on', i === melhor));
+            }
+            slider.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+            window.addEventListener('resize', marcar);
+            marcar();
+        })();
 
         // Lógica do Lightbox (Zoom Imagem)
         function openLightbox(src) {
