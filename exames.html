@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo de Exames | Fillipe Marques</title>
+
+    <link rel="icon" href="img/logo-ico.png" sizes="any">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            main: '#6B00A9',
+                            dark: '#150021',
+                            bg: '#121212',
+                            surface: '#1E1E1E',
+                            text: '#F4F4F4',
+                            muted: '#9CA3AF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'card-gradient': 'linear-gradient(145deg, #1A1A1A 0%, #121212 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Gerais */
+        body {
+            background-color: #121212;
+            color: #F4F4F4;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Animação suave */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Checkbox Style */
+        .check-icon {
+            color: #6B00A9;
+            background: rgba(107, 0, 169, 0.1);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .exam-item:hover .check-icon {
+            background: #6B00A9;
+            color: white;
+            box-shadow: 0 0 10px rgba(107, 0, 169, 0.6);
+        }
+
+        /* --- CORREÇÃO CRÍTICA PARA IMPRESSÃO/PDF MOBILE --- */
+        @media print {
+            @page {
+                margin: 1cm;
+                size: portrait;
+            }
+
+            /* Reseta tudo para garantir visibilidade */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                animation: none !important;     /* DESLIGA ANIMAÇÃO (Resolve a página branca) */
+                transition: none !important;
+                opacity: 1 !important;          /* FORÇA VISIBILIDADE */
+                transform: none !important;
+            }
+
+            body {
+                background-color: white !important;
+                color: #000 !important;
+                font-size: 11pt;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            /* Garante que o texto seja preto */
+            h1, h2, h3, p, span, div {
+                color: #000 !important;
+            }
+
+            .no-print, header p, .print-hidden { display: none !important; }
+            .print-only { display: block !important; }
+
+            /* Reset do container */
+            main {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: none !important;
+                max-width: 100% !important;
+            }
+
+            main .absolute { display: none !important; }
+
+            /* Cabeçalho de Impressão */
+            header { margin-bottom: 20px !important; }
+            header img.logo-screen { display: none !important; }
+            header img.logo-print { display: block !important; width: 120px !important; margin: 0 auto 10px auto !important; }
+
+            /* Grid para impressão */
+            .grid-exams {
+                grid-template-columns: repeat(3, 1fr) !important; /* Força 3 colunas */
+                gap: 10px 20px !important;
+                display: grid !important;
+            }
+
+            /* Ícones e Itens */
+            .exam-item { padding: 0 !important; }
+            .check-icon {
+                border: 1px solid #000 !important;
+                color: #000 !important;
+                background: #fff !important; 
+                width: 15px !important;
+                height: 15px !important;
+            }
+            .check-icon i { display: none !important; } /* Remove o check roxo, deixa bolinha vazia para marcar se quiser */
+            
+            /* Rodapé */
+            footer.no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center py-10 px-4">
+
+    <header class="text-center mb-8 fade-in w-full max-w-4xl">
+        <div class="inline-block relative mb-4">
+            <img src="img/logo0s.svg" alt="LOGO FILLIPE MARQUES" class="logo-screen h-16 mx-auto opacity-90">
+            <img src="img/logo2.png" alt="LOGO FILLIPE MARQUES" class="logo-print hidden mx-auto" style="width: 120px;">
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-white uppercase tracking-wide">
+            Protocolo de Exames
+        </h1>
+        <p class="text-brand-muted text-sm mt-2 font-light">
+            Lista de referência para acompanhamento e check-up.
+        </p>
+    </header>
+
+    <main class="w-full max-w-4xl bg-[#181818] border border-white/10 rounded-xl p-6 md:p-12 shadow-2xl relative overflow-hidden fade-in" style="animation-delay: 0.1s;">
+        
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-main to-transparent opacity-80"></div>
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-white/5 pb-4 gap-4 md:gap-0">
+            
+            <h2 class="text-lg text-white font-semibold flex items-center gap-2 text-center md:text-left">
+                <i class="fa-solid fa-file-medical text-brand-main"></i> Exames Solicitados
+            </h2>
+            
+            <button onclick="window.print()" class="no-print w-full md:w-auto text-xs uppercase font-bold tracking-widest text-brand-muted hover:text-white transition-colors flex items-center justify-center gap-2 border border-white/10 px-6 py-3 rounded hover:bg-white/5 bg-[#222] md:bg-transparent">
+                <i class="fa-solid fa-print"></i> Imprimir / Salvar PDF
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 grid-exams">
+
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Hemograma Completo</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Triglicerídeos</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Colesterol Total</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">LDL / HDL / VLDL</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Prolactina</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">TSH / T3 / T4</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Cortisol</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Testosterona (Total/Livre)</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">DHT</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">SHBG</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Estradiol</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">TGO / TGP</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Gama GT</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Ureia</span>
+            </div>
+            <div class="exam-item flex items-center gap-3 p-3 rounded hover:bg-white/5 transition-colors cursor-default">
+                <div class="check-icon"><i class="fa-solid fa-check text-xs"></i></div>
+                <span class="text-gray-300 text-sm font-medium">Vitamina D</span>
+            </div>
+
+        </div>
+
+        <div class="mt-8 p-4 bg-brand-main/5 border border-brand-main/20 rounded text-center">
+            <p class="text-xs text-brand-muted">
+                <i class="fa-solid fa-circle-info mr-1"></i> 
+                É recomendado realizar os exames em jejum de 8 a 12 horas.
+            </p>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-8 text-gray-600 text-[10px] uppercase tracking-widest no-print">
+        <p>&copy; 2025 Fillipe Marques.</p>
+    </footer>
+
+</body>
+</html>
